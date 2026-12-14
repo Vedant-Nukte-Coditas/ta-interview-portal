@@ -17,6 +17,8 @@ if not SECRET_KEY:
 ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",") if h]
 if DEBUG:
     ALLOWED_HOSTS += ["localhost", "127.0.0.1", "[::1]"]
+    # The Vite dev server (npm run dev) proxies /api here; its Origin is not ours.
+    CSRF_TRUSTED_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
 INSTALLED_APPS = [
     "django.contrib.auth",
@@ -27,6 +29,7 @@ INSTALLED_APPS = [
     "visits",
     "interview_timer",
     "checkout",
+    "history",  # only for the seed_history command; it has no models
 ]
 
 MIDDLEWARE = [

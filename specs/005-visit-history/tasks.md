@@ -153,7 +153,7 @@ Depends on 006 Phase 1-2 (project setup and auth), on 001 (`Visit`, `Candidate`,
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T042 Create the `seed_history` management command (`--years`, `--visits-per-month`; test accounts with the password from `SEED_PASSWORD`; all four outcomes, 0-2 extensions, reminder rows, returning candidates; bulk inserts) in backend/history/management/commands/seed_history.py
+- [x] T042 Create the `seed_history` management command (`--years`, `--visits-per-month`; test accounts with the password from `SEED_PASSWORD`; all four outcomes, 0-2 extensions, reminder rows, returning candidates; bulk inserts) in backend/history/management/commands/seed_history.py
 - [ ] T043 Check that backend/history/api.py has no DELETE route and that frontend/src/features/history/ has no download, file or print-to-file action (FR-004, FR-007)
 - [ ] T044 Run every scenario in specs/005-visit-history/quickstart.md, including the 3-second timing with five years of seeded data, and fix any failure
 
