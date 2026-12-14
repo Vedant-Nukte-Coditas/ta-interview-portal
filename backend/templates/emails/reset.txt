@@ -1,0 +1,9 @@
+{% autoescape off %}Hello {{ name }},
+
+We received a request to reset your password on the TA Interview Portal.
+
+Choose a new password here (the link works once and is valid for 24 hours):
+{{ link }}
+
+If you did not ask for this, you can ignore this email. Your password has not changed.
+{% endautoescape %}

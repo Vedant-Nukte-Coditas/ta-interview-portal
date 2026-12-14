@@ -1,0 +1,9 @@
+{% autoescape off %}Hello {{ name }},
+
+An account has been created for you on the TA Interview Portal.
+
+Set your password here (the link works once and is valid for 24 hours):
+{{ link }}
+
+If you were not expecting this, you can ignore this email.
+{% endautoescape %}
