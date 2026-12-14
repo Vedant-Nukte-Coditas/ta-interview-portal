@@ -1,0 +1,70 @@
+# Production stack: Caddy (HTTPS) -> web (gunicorn) + worker (timer) + db (Postgres).
+# Usage: cp .env.example .env, fill it in, then: docker compose -f docker-compose.prod.yml up -d --build
+# Separate project name: the dev docker-compose.yml in this folder would otherwise share this stack's volume.
+name: ta-portal-prod
+
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    DB_HOST: db
+    DB_PORT: "5432"
+    DB_NAME: portal
+    DB_USER: portal
+    DB_PASSWORD: ${DB_PASSWORD}
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: portal
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: portal
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portal -d portal"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  migrate:
+    <<: *app
+    command: python manage.py migrate --noinput
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    <<: *app
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *app
+    command: python manage.py run_timer_worker
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      PORTAL_DOMAIN: ${PORTAL_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - web
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  caddy_data:

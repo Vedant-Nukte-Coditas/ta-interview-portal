@@ -1,0 +1,11 @@
+.git
+.venv
+.claude
+.specify
+specs
+**/__pycache__
+**/node_modules
+frontend/dist
+backend/*.egg-info
+backend/staticfiles
+.env
