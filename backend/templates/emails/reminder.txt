@@ -1,0 +1,2 @@
+{% autoescape off %}Hi {{ candidate_name }}, your interview for {{ role }} has gone past the permitted time. We have extended it by 15 minutes. Extension {{ number }} of 2.
+{% endautoescape %}
